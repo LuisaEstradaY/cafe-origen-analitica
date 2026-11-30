@@ -88,6 +88,7 @@ function totalPorCiudad(ventas, contador) {
     contador.operaciones++; // Visitamos un elemento
 
     const ciudad = ventas[i].ciudad;
+    contador.comparaciones++; // Comprobamos si la ciudad ya tiene un grupo
 
     if (!resultados[ciudad]) {
       resultados[ciudad] = 0;
@@ -110,11 +111,20 @@ function primeraVenta(ventas, contador) {
   return ventas[0];
 }
 
+const totalVendidoInstrumentada = totalVendido;
+const ventaMayorInstrumentada = ventaMayor;
+const totalPorCiudadInstrumentada = totalPorCiudad;
+const primeraVentaInstrumentada = primeraVenta;
+
 module.exports = {
     totalVendido,
     ventaMayor,
     totalPorCiudad,
     generarVentas,
     primeraVenta,
+    totalVendidoInstrumentada,
+    ventaMayorInstrumentada,
+    totalPorCiudadInstrumentada,
+    primeraVentaInstrumentada,
     contador
 };

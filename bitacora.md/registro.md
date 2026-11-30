@@ -69,6 +69,43 @@ altere el arreglo recibido.
 - **Como agrupo:** por nombre de producto; ordeno una lista nueva de mayor a
   menor sin modificar el arreglo original.
 
+## Prediccion de crecimiento y medicion
+
+Antes de medir, si n se multiplica por 10:
+
+- `primeraVenta` tiene operaciones constantes: predigo que no crece.
+- `totalVendido` recorre una vez cada venta: predigo que crece 10 veces.
+- `ventaMayor` visita las ventas y hace una comparacion por cada visita:
+  predigo que crece aproximadamente 10 veces.
+- `totalPorCiudad` visita una vez cada venta y hace una comprobacion por ciudad
+  en cada visita: predigo que crece aproximadamente 10 veces.
+
+### Resultados medidos
+
+| n | primeraVenta | totalVendido | ventaMayor | totalPorCiudad |
+|---:|---:|---:|---:|---:|
+| 100 | 1 | 100 | 198 | 200 |
+| 1.000 | 1 | 1.000 | 1.998 | 2.000 |
+| 10.000 | 1 | 10.000 | 19.998 | 20.000 |
+| 100.000 | 1 | 100.000 | 199.998 | 200.000 |
+
+Las predicciones coincidieron con las mediciones: al pasar de 100 a 1.000,
+de 1.000 a 10.000 y de 10.000 a 100.000, las operaciones de las funciones
+lineales se multiplican aproximadamente por 10.
+
+- `primeraVenta`: devuelve `ventas[0]` despues de una comprobacion. No depende
+  de n, por lo que es **O(1)**.
+- `totalVendido`: el unico ciclo visita los n elementos una vez. Es **O(n)**.
+- `ventaMayor`: recorre desde el segundo elemento y hace una visita y una
+  comparacion por elemento, es decir, aproximadamente `2(n - 1)`. Es **O(n)**.
+- `totalPorCiudad`: recorre los n elementos una vez y realiza una comprobacion
+  por elemento. Es **O(n)**.
+
+No se encontró ninguna función con crecimiento cuadrático. Para que una
+función fuera **O(n²)**, tendría que haber un ciclo anidado o, al menos,
+n operaciones por cada uno de los n elementos. Las cuatro mediciones muestran
+crecimientos constante o lineal, no n².
+
 ## Errores revisados para el reporte v0.1
 
 **Nota:** no se recibieron los mensajes originales de la gerente. Los siguientes

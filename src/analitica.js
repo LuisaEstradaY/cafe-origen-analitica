@@ -9,10 +9,6 @@ function totalVendidoCiclo(ventas) {
     return total;
 }
 
-console.log("Total completo:", totalVendidoCiclo(ventas));
-console.log("Total una venta:", totalVendidoCiclo(unicaVenta));
-console.log("Total vacío:", totalVendidoCiclo(ventaVacia));
-
 function unidadesVendidasCiclo(ventas) {
     let total = 0;
     for (const venta of ventas) {
@@ -20,11 +16,6 @@ function unidadesVendidasCiclo(ventas) {
     }
     return total;
 }
-
-console.log(unidadesVendidasCiclo("Origen Huila 500 g")); 
-console.log(unidadesVendidasCiclo("Prensa francesa"));    
-console.log(unidadesVendidasCiclo("Molino manual"));     
-console.log(unidadesVendidasCiclo("Producto inexistente"));
 
 function ventaMayorCiclo(ventas) {
     if (ventas.length === 0) return null;
@@ -34,11 +25,6 @@ function ventaMayorCiclo(ventas) {
     }
     return mayor;
 }
-
-console.log("Mayor completo:", ventaMayorCiclo(ventas));
-console.log("Mayor una venta:", ventaMayorCiclo(ventaUnica));
-console.log("Mayor vacío:", ventaMayorCiclo(ventasVacias));
-
 
 function ticketPromedioCiclo(ventas) {
     let total = 0;
@@ -51,10 +37,6 @@ function ticketPromedioCiclo(ventas) {
     }
     return cantidadVentas === 0 ? 0 : total / cantidadVentas;
 }
-
-console.log("Promedio completo:", ticketPromedioCiclo(ventas));
-console.log("Promedio una venta:", ticketPromedioCiclo(ventaUnica));
-console.log("Promedio vacío:", ticketPromedioCiclo(ventasVacias));
 
 function ventasPorCiudadCiclo(ventas, ciudad) {
     let total = 0;
@@ -108,31 +90,20 @@ function topProductosPorValor(ventas, k) {
         .slice(0, Number.isFinite(k) ? Math.max(0, Math.floor(k)) : 0);
 }
 
-const unicaVenta = [ventas[0]];
-const ventaVacia = [];
-
-// TOTAL VENDIDO
-
-
-// UNIDADES VENDIDAS
- 
-
-// VENTA MAYOR
-
-
-// TICKET PROMEDIO
-
-
-// VENTAS POR CIUDA
-console.log("Ciudad completo:", ventasPorCiudadCiclo(ventas, "Medellín"));
-console.log("Ciudad una venta:", ventasPorCiudadCiclo(ventaUnica, "Medellín"));
-console.log("Ciudad vacío:", ventasPorCiudadCiclo(ventasVacias, "Medellín"));
-
 const totalVendidoMetodo = (ventas) =>
     ventas.reduce((acc, venta) => acc + valorVenta(venta), 0);
 
 const unidadesVendidasMetodo = (ventas) =>
     ventas.reduce((total, venta) => total + venta.cantidad, 0);
+
+const ventaMayorMetodo = (ventas) =>
+    ventas.reduce(
+        (mayor, venta) =>
+            mayor === null || valorVenta(venta) > valorVenta(mayor)
+                ? venta
+                : mayor,
+        null
+    );
 
 const ticketPromedioMetodo = (ventas) => {
     const ventasValidas = ventas.filter(
