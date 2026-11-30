@@ -145,4 +145,16 @@ verificar(
     JSON.stringify(clientesRecurrentes) === JSON.stringify(["C01", "C02", "C03"])
 );
 
+const ventasDiezMil = generarVentas(10000);
+const ciudadDiezMil = "Medellín";
+const totalCadena = analitica.totalCiudadCadena(ventasDiezMil, ciudadDiezMil);
+const totalUnaPasada = analitica.totalCiudadUnaPasada(
+    ventasDiezMil,
+    ciudadDiezMil
+);
+verificar(
+    "totalCiudadCadena y totalCiudadUnaPasada coinciden con 10000 ventas",
+    totalCadena === totalUnaPasada
+);
+
 if (hayDiferencias) process.exitCode = 1;
