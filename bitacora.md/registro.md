@@ -106,6 +106,77 @@ función fuera **O(n²)**, tendría que haber un ciclo anidado o, al menos,
 n operaciones por cada uno de los n elementos. Las cuatro mediciones muestran
 crecimientos constante o lineal, no n².
 
+## Clientes recurrentes
+
+### Verificacion con los datos del Día 1
+
+La función `recurrentes(ventas)` devuelve `["C01", "C02", "C03"]` con las 12
+ventas del Día 1. La prueba fue agregada a `src/verificar.js` y pasó
+correctamente.
+
+### Traza con cinco ventas
+
+Usamos las ventas:
+
+```text
+C01, C02, C01, C03, C01
+```
+
+| Venta | Lista `vistos` antes | Comparaciones de `includes` |
+|---|---|---:|
+| C01 | `[]` | 0 |
+| C02 | `[C01]` | 1 |
+| C01 | `[C01, C02]` | `vistos`: 1; `recurrentes`: 0 |
+| C03 | `[C01, C02]` | 2 |
+| C01 | `[C01, C02]` | `vistos`: 1; `recurrentes`: 1 |
+
+En este ejemplo se hacen 6 comparaciones en total.
+
+Con n ventas, el peor caso ocurre al usar muchos clientes distintos. La
+busqueda de `vistos.includes(cliente)` puede comparar 0, 1, 2, ..., n - 1
+clientes, por lo que suma `n(n - 1)/2` comparaciones. Por eso el bucle puede
+ser O(n²). También `recurrentes.includes(cliente)` recorre otro arreglo:
+cuando aparecen nuevas repeticiones, puede revisar hasta todos los clientes
+ya clasificados como recurrentes. En el peor caso, este costo se suma y
+también puede crecer de forma cuadrática.
+
+### Medición del tiempo
+
+Medición realizada con `console.time` y `console.timeEnd` sobre ventas
+generadas:
+
+| n | Tiempo |
+|---:|---:|
+| 1.000 | 0.48 ms |
+| 2.000 | 0.985 ms |
+| 4.000 | 5.752 ms |
+| 8.000 | 14.120 ms |
+| 16.000 | 78.323 ms |
+| 100.000 | 1889 ms |
+
+Al duplicar n, el tiempo no se mantiene cerca de multiplicarse por 2:
+aumenta de manera mucho más pronunciada y, en los tamaños grandes, suele
+aproximarse a multiplicarse por 4. Esto coincide con el O(n²): al duplicar
+la cantidad de ventas, el trabajo esperado se cuadruplica.
+
+A partir de los 16.000 datos, la estimación fue:
+
+- 100.000 ventas: aproximadamente 2910 ms, es decir, 2.91 s.
+- 1.000.000 ventas: aproximadamente 291082 ms, es decir, 291 s (4.85 min).
+
+El tiempo real medido con 100.000 fue 1889 ms, por lo que la estimación inicial
+fue conservadora. Aplicando el mismo crecimiento cuadrático desde 100.000,
+1.000.000 se estima alrededor de 189 s (aproximadamente 3.15 min). No se
+ejecutó 1.000.000.
+
+### Conclusión para la gerente
+
+El reporte se vuelve lento porque para cada venta vuelve a revisar listas
+anteriores para saber si el cliente ya apareció y si ya era recurrente. Al
+aumentar el número de ventas, esas búsquedas crecen mucho más rápido que las
+ventas mismas. Por eso pasar de miles a cientos de miles de registros puede
+ocasionar varios segundos o minutos de espera.
+
 ## Errores revisados para el reporte v0.1
 
 **Nota:** no se recibieron los mensajes originales de la gerente. Los siguientes

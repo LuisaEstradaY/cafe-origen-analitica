@@ -139,4 +139,10 @@ verificar(
 );
 verificar("generarVentas(0) devuelve arreglo vacío", generarVentas(0).length === 0);
 
+const clientesRecurrentes = analitica.recurrentes(ventas);
+verificar(
+    "recurrentes devuelve C01, C02 y C03",
+    JSON.stringify(clientesRecurrentes) === JSON.stringify(["C01", "C02", "C03"])
+);
+
 if (hayDiferencias) process.exitCode = 1;
