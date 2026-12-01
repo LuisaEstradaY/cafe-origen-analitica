@@ -282,3 +282,150 @@ Dejaré `totalCiudadUnaPasada` como versión preferida del motor. Aunque
 `reduce`, una sola pasada tiene mejor uso de memoria y menos trabajo con datos
 grandes. `totalCiudadUnaPasada` es igualmente corta y clara, por lo que ofrece
 el mejor balance entre legibilidad y recursos.
+
+## MiniReto 9: clientes recurrentes en tiempo lineal
+
+### Método de resolución
+
+1. **Entender:** la entrada es un arreglo de ventas con un campo `cliente`; la
+   salida debe listar cada cliente que aparece al menos dos veces, una sola
+   vez. Se debe conservar el orden lógico y procesar historiales grandes.
+2. **Ejemplos y bordes:** un arreglo vacío y una sola compra devuelven `[]`;
+   `[C01, C02, C01]` devuelve `[C01]`; clientes con varias compras aparecen
+   una sola vez.
+3. **Fuerza bruta:** `recurrentes` busca cada cliente con `includes` en los
+   clientes ya vistos y en los recurrentes. Las listas crecen mientras se
+   recorre el historial, por lo que el peor caso es O(n²), con O(n) memoria.
+4. **Optimizar:** sustituir búsquedas lineales por `Set.has`/`Set.add` o por
+   conteo de frecuencias en `Map`.
+5. **Implementar:** se añadieron `clientesRecurrentesSet`, `comprasPorCliente`
+   y `clientesRecurrentesMap`. La versión Set guarda clientes vistos y
+   recurrentes; la Map cuenta cada compra.
+6. **Probar:** se compararon las tres respuestas ordenadas con los 12 datos del
+   Día 1 y con 5.000 ventas generadas. Coincidieron. Se midieron las variantes
+   nuevas con 100.000 ventas y ambas tardaron menos de un segundo.
+
+| n | Original (`includes`) | Set | Map |
+|---:|---:|---:|---:|
+| 1.000 | 0.40 ms | 0.14 ms | 0.19 ms |
+| 10.000 | 16.83 ms | 1.18 ms | 0.89 ms |
+| 100.000 | omitida por ser cuadrática | 7.18 ms | 6.41 ms |
+
+El intercambio es usar memoria adicional O(u) para recordar clientes únicos y
+frecuencias. A cambio se evita volver a recorrer listas en cada compra y el
+tiempo esperado baja a O(n).
+
+## MiniReto 10: combos y frecuencias con Map
+
+El catálogo quedó en `src/catalogo.js`. `comboRegaloBruta` prueba todos los
+pares distintos, con tiempo O(c²) y espacio O(1). `comboRegalo` revisa el
+complemento `valor - precio` antes de guardar cada producto en un Map; tarda
+O(c) esperado y ocupa O(c).
+
+Traza del objetivo de $87.000:
+
+| Producto recorrido | Complemento buscado | Resultado |
+|---|---:|---|
+| Origen Nariño 250 g ($26.000) | $61.000 | No está; guardar $26.000 |
+| Origen Huila 500 g ($42.000) | $45.000 | No está; guardar $42.000 |
+| Origen Sierra 500 g ($45.000) | $42.000 | Está; devolver Huila + Sierra |
+
+La prueba también confirma que $61.000 encuentra Nariño + Taza de cerámica y
+que $50.000 no tiene combinación. La versión optimizada solo hace un recorrido.
+
+`productoEstrellaPorCiudad` normaliza la ciudad para evitar grupos duplicados
+por espacios o mayúsculas y cuenta frecuencias en mapas anidados en O(n)
+esperado y O(u) espacio. Si hay empate, gana el producto que apareció primero
+en las ventas de esa ciudad; así el resultado es determinista.
+`primerClienteUnico` primero cuenta con Map y luego recorre las ventas en orden
+para hallar el primer conteo igual a uno. Es O(n) esperado y O(u) espacio.
+Con los datos del Día 1 devuelve C04. El arreglo vacío devuelve `null` y el
+producto estrella de un arreglo vacío devuelve `[]`.
+
+## MiniReto 11: mejor semana y par de presupuesto
+
+`mejorSemanaBruta` vuelve a sumar cada bloque y cuesta O((n-k+1)k), o O(n²)
+cuando k crece proporcionalmente a n. `mejorSemana` suma la primera ventana y
+luego resta el día que sale y agrega el que entra; cuesta O(n) y O(1) memoria.
+Si k supera el total de días, ambas devuelven `null`.
+
+Traza de las tres primeras ventanas de siete días, en miles de pesos:
+
+| Inicio | Días | Total |
+|---:|---|---:|
+| 1 | 1–7 | 3.230 |
+| 2 | 2–8 | 3.210 |
+| 3 | 3–9 | 3.090 |
+
+La mejor ventana de la serie dada comienza el día 24 y suma 3.670 miles de
+pesos. Las funciones coincidieron en la serie y en una serie aleatoria de
+100.000 días. En una medición local, la fuerza bruta tardó 3.12 ms y la ventana
+deslizante 0.71 ms para 100.000 días con k=7.
+
+`parMasCercano` ordena una copia del catálogo numéricamente y mueve dos
+punteros: si la suma excede el presupuesto, baja el puntero derecho; si cabe,
+guarda la mejor suma y sube el izquierdo. Para el presupuesto de $100.000, la
+traza es:
+
+| Izquierda | Derecha | Suma | Acción |
+|---|---|---:|---|
+| Filtros ($18.000) | Molino ($120.000) | $138.000 | Excede; mover derecha |
+| Filtros ($18.000) | Prensa ($95.000) | $113.000 | Excede; mover derecha |
+| Filtros ($18.000) | Huila 1 kg ($79.000) | $97.000 | Guardar; mover izquierda |
+| Nariño ($26.000) | Huila 1 kg ($79.000) | $105.000 | Excede; mover derecha |
+| Nariño ($26.000) | Sierra ($45.000) | $71.000 | No mejora; mover izquierda |
+| Taza ($35.000) | Sierra ($45.000) | $80.000 | No mejora; mover izquierda |
+| Huila ($42.000) | Sierra ($45.000) | $87.000 | No mejora; punteros se cruzan |
+
+El mejor par es Filtros de papel x100 + Origen Huila 1 kg ($97.000). Para
+$140.000 se obtiene Sierra + Prensa por $140.000; con $40.000 no hay solución.
+El ordenamiento cuesta O(c log c) y el recorrido de dos punteros O(c), con
+O(c) espacio para no mutar el catálogo.
+
+## MiniReto 12: integración Café Origen v1.0
+
+`src/reporte.js` acepta los datos reales del Día 1 por defecto y una cantidad
+de ventas generadas por argumento. El reporte integra clientes recurrentes,
+producto estrella por ciudad, combo sugerido, cliente para cupón y mejor
+semana, además de los indicadores anteriores. Las series diarias semanales
+siguen siendo la serie de ejemplo entregada para el reto.
+
+Mediana de cinco ejecuciones completas, incluyendo inicio de Node, generación,
+cálculos y salida capturada:
+
+| Ventas | v0.1 | v1.0 |
+|---:|---:|---:|
+| 10.000 | 73.46 ms | 76.89 ms |
+| 100.000 | 106.95 ms | 124.05 ms |
+
+La v1.0 procesó 100.000 ventas en alrededor de 124 ms (la ejecución directa
+fue de aproximadamente 130 ms), por debajo del límite de cinco segundos. La
+proyección lineal a un millón es aproximadamente 1.24 s;
+es una estimación dependiente de la máquina y del volumen de memoria. El
+reporte integrado usa la variante Set para recurrentes, no la original
+cuadrática.
+
+### Cierre de la semana: MiniRetos 1–12
+
+1. Se definió el modelo de venta y el conjunto de datos base.
+2. Se calcularon indicadores elementales y se atendieron arreglos vacíos.
+3. Se compararon ciclos y métodos para indicadores y agrupaciones.
+4. Se creó el primer reporte y se corrigieron agrupaciones inconsistentes y
+   promedios sin ventas.
+5. Se generaron datos escalables y se instrumentó el conteo de operaciones.
+6. Se encontró el costo cuadrático de buscar clientes recurrentes con
+   `includes`.
+7. Se compararon tiempo y memoria de las versiones encadenadas y de una pasada
+   para totales por ciudad.
+8. Se preparó el informe de rendimiento y el plan de optimización.
+9. Se sustituyeron búsquedas lineales por Set y Map.
+10. Se aplicaron complementos y conteo de frecuencias para combos y productos.
+11. Se usaron ventana deslizante y dos punteros para ventas semanales y
+    presupuestos.
+12. Se integraron las funciones, el CLI, las mediciones y la documentación del
+    producto.
+
+La estrategia común fue entender entradas, salidas y bordes; construir un
+ejemplo pequeño; implementar una solución simple como referencia; identificar
+trabajo repetido; elegir la estructura o técnica adecuada; y verificar la
+versión optimizada frente a la referencia con pruebas y mediciones.
