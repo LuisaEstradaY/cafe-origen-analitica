@@ -209,6 +209,16 @@ duplicados y `NaN`); las pruebas documentan esas reproducciones concretas.
 - **Correccion:** `ticketPromedio` devuelve `0` cuando no hay ventas validas y
   el resumen diario muestra cero ventas y `$ 0` para esa fecha.
 
+## Observación de revisión del informe
+
+Observación simulada para el informe `RENDIMIENTO.md`: “El informe debería
+distinguir claramente cuándo O(n) describe tiempo y cuándo describe memoria
+auxiliar”.
+
+Respuesta: se aclaró que el informe separa las columnas de complejidad temporal
+y complejidad espacial, y que cada función indica si crea arreglos, mapas o
+conjuntos adicionales. También se añadió el criterio para el orden de riesgos.
+
 ## Total vendido por ciudad con cadena y una pasada
 
 Con 10.000 ventas generadas, `totalCiudadCadena` y
