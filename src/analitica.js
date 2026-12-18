@@ -50,6 +50,31 @@ function ventasPorCiudadCiclo(ventas, ciudad) {
     return total;
 }
 
+function totalCiudadCadena(ventas, ciudad) {
+    const ciudadNormalizada = normalizar(ciudad);
+    return ventas
+        .map((venta) => ({
+            ciudad: normalizar(venta.ciudad),
+            valor: valorVenta(venta)
+        }))
+        .filter((venta) => venta.ciudad === ciudadNormalizada)
+        .map((venta) => venta.valor)
+        .reduce((total, valor) => total + valor, 0);
+}
+
+function totalCiudadUnaPasada(ventas, ciudad) {
+    const ciudadNormalizada = normalizar(ciudad);
+    let total = 0;
+
+    for (const venta of ventas) {
+        if (normalizar(venta.ciudad) === ciudadNormalizada) {
+            total += valorVenta(venta);
+        }
+    }
+
+    return total;
+}
+
 function totalPorCiudad(ventas) {
     const grupos = new Map();
     for (const venta of ventas) {
@@ -159,6 +184,8 @@ module.exports = {
     ventaMayorMetodo,
     ventasPorCiudadMetodo,
     ventasDelDia,
+    totalCiudadCadena,
+    totalCiudadUnaPasada,
     totalPorCiudad,
     unidadesPorProducto,
     topProductosPorValor,

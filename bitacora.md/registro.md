@@ -208,3 +208,67 @@ duplicados y `NaN`); las pruebas documentan esas reproducciones concretas.
 - **Causa:** la division entre cero cuando no existen ventas para promediar.
 - **Correccion:** `ticketPromedio` devuelve `0` cuando no hay ventas validas y
   el resumen diario muestra cero ventas y `$ 0` para esa fecha.
+
+## Total vendido por ciudad con cadena y una pasada
+
+Con 10.000 ventas generadas, `totalCiudadCadena` y
+`totalCiudadUnaPasada` devolvieron el mismo total para Medellín. La comparación
+se agregó a `src/verificar.js` y pasó correctamente.
+
+### Recorridos y memoria
+
+`totalCiudadCadena` ejecuta, conceptualmente:
+
+1. `map` normaliza la ciudad y calcula el valor de las n ventas.
+2. `filter` recorre el arreglo creado y conserva solo una ciudad.
+3. `map` extrae los valores en un tercer arreglo.
+4. `reduce` recorre los valores para sumarlos.
+
+Por lo tanto, hace cuatro recorridos completos y crea tres arreglos
+intermedios de tamaño proporcional a n. Su complejidad es O(n) en tiempo y
+O(n) en espacio.
+
+`totalCiudadUnaPasada` hace un único recorrido y acumula el total en una
+variable. No crea arreglos intermedios. Su complejidad es O(n) en tiempo y
+O(1) en espacio.
+
+Aunque la versión encadenada recorre el arreglo cuatro veces, las constantes
+se eliminan en la notación Big O: 4n pertenece a O(n). Las cuatro operaciones
+lineales siguen creciendo proporcionalmente a n. La única pasada evita el
+trabajo de crear y recorrer arreglos intermedios, por lo que resulta más
+económica con datos grandes.
+
+### Complejidad espacial del motor
+
+Memoria adicional constante, O(1):
+
+- `totalVendidoCiclo`, `unidadesVendidasCiclo`, `ventaMayorCiclo`,
+  `ticketPromedioCiclo`, `ventasPorCiudadCiclo` y `totalCiudadUnaPasada`
+  usan variables locales y recorren sin construir arreglos adicionales.
+- `ventaMayorMetodo`, `totalVendidoMetodo`, `unidadesVendidasMetodo` y
+  `ventasPorCiudadMetodo` usan acumuladores o reducciones sin guardar otros
+  resultados además del valor devuelto. Por otro lado,
+  `ventasPorCiudadMetodo` sí tiene un arreglo intermedio creado por `filter`,
+  así que su espacio auxiliar es O(n).
+- `totalCiudadCadena` usa varios arreglos intermedios y es O(n).
+
+Memoria proporcional a los datos, O(n):
+
+- `totalPorCiudad` conserva grupos, normalmente hasta una entrada por ciudad;
+  en el peor caso donde todas las ciudades son diferentes, usa O(n).
+- `unidadesPorProducto` conserva un total por producto y puede usar O(n).
+- `topProductosPorValor` conserva totales por producto y listas intermedias
+  para ordenar; puede usar O(n).
+- `recurrentes` conserva arreglos de clientes vistos y recurrentes, por lo que
+  usa hasta O(n).
+- `ventasDelDia` y `ticketPromedioMetodo` crean arreglos filtrados y pueden
+  usar O(n).
+- `ventasPorCiudadMetodo` crea un arreglo con `filter` y usa O(n).
+
+### Decisión de implementación
+
+Dejaré `totalCiudadUnaPasada` como versión preferida del motor. Aunque
+`totalCiudadCadena` expresa claramente los pasos con `map`, `filter` y
+`reduce`, una sola pasada tiene mejor uso de memoria y menos trabajo con datos
+grandes. `totalCiudadUnaPasada` es igualmente corta y clara, por lo que ofrece
+el mejor balance entre legibilidad y recursos.

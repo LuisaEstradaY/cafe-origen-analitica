@@ -47,4 +47,15 @@ if (JSON.stringify(clientesRecurrentes) !== JSON.stringify(["C01", "C02", "C03"]
     console.log("recurrentes: OK");
 }
 
+const ventasGeneradas = require("./generador").generarVentas(10000);
+if (
+    analitica.totalCiudadCadena(ventasGeneradas, "Medellín") !==
+    analitica.totalCiudadUnaPasada(ventasGeneradas, "Medellín")
+) {
+    console.log("totalCiudadCadena/totalCiudadUnaPasada: DIFERENTE");
+    hayDiferencias = true;
+} else {
+    console.log("totalCiudadCadena/totalCiudadUnaPasada: OK");
+}
+
 if (hayDiferencias) process.exitCode = 1;
