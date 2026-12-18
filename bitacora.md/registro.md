@@ -282,3 +282,13 @@ Dejaré `totalCiudadUnaPasada` como versión preferida del motor. Aunque
 `reduce`, una sola pasada tiene mejor uso de memoria y menos trabajo con datos
 grandes. `totalCiudadUnaPasada` es igualmente corta y clara, por lo que ofrece
 el mejor balance entre legibilidad y recursos.
+
+## MiniReto 9: clientes recurrentes en tiempo lineal
+
+La fuerza bruta compara clientes en arreglos con `includes` y puede tardar
+O(n²). `clientesRecurrentesSet` guarda clientes vistos y recurrentes en dos
+conjuntos; `comprasPorCliente` cuenta cada cliente en un `Map`, y
+`clientesRecurrentesMap` deriva los recurrentes de esas frecuencias. Ambas
+alternativas procesan las ventas en tiempo esperado O(n), con memoria O(u)
+para los u clientes distintos. Se compararon las tres respuestas ordenadas con
+los datos base y con 5.000 ventas generadas.

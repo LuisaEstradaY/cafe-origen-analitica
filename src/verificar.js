@@ -47,6 +47,35 @@ if (JSON.stringify(clientesRecurrentes) !== JSON.stringify(["C01", "C02", "C03"]
     console.log("recurrentes: OK");
 }
 
+const ordenarClientes = (clientes) => [...clientes].sort();
+const clientesSet = analitica.clientesRecurrentesSet(ventas);
+const clientesMap = analitica.clientesRecurrentesMap(ventas);
+if (
+    JSON.stringify(ordenarClientes(clientesRecurrentes)) !==
+        JSON.stringify(ordenarClientes(clientesSet)) ||
+    JSON.stringify(ordenarClientes(clientesRecurrentes)) !==
+        JSON.stringify(ordenarClientes(clientesMap))
+) {
+    console.log("recurrentes Set/Map: DIFERENTE");
+    hayDiferencias = true;
+} else {
+    console.log("recurrentes Set/Map: OK");
+}
+
+const ventasCincoMil = require("./generador").generarVentas(5000);
+const clientesBrutaGenerados = ordenarClientes(analitica.recurrentes(ventasCincoMil));
+if (
+    JSON.stringify(clientesBrutaGenerados) !==
+        JSON.stringify(ordenarClientes(analitica.clientesRecurrentesSet(ventasCincoMil))) ||
+    JSON.stringify(clientesBrutaGenerados) !==
+        JSON.stringify(ordenarClientes(analitica.clientesRecurrentesMap(ventasCincoMil)))
+) {
+    console.log("recurrentes generados: DIFERENTE");
+    hayDiferencias = true;
+} else {
+    console.log("recurrentes generados: OK");
+}
+
 const ventasGeneradas = require("./generador").generarVentas(10000);
 if (
     analitica.totalCiudadCadena(ventasGeneradas, "Medellín") !==
