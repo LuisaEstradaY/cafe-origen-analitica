@@ -292,3 +292,17 @@ conjuntos; `comprasPorCliente` cuenta cada cliente en un `Map`, y
 alternativas procesan las ventas en tiempo esperado O(n), con memoria O(u)
 para los u clientes distintos. Se compararon las tres respuestas ordenadas con
 los datos base y con 5.000 ventas generadas.
+
+## MiniReto 10: combos y frecuencias con Map
+
+El catálogo contiene productos con su precio en `src/catalogo.js`.
+`comboRegaloBruta` revisa todos los pares y cuesta O(c²); `comboRegalo` busca
+el complemento en un `Map` durante un único recorrido, con tiempo esperado
+O(c) y memoria O(c). Para $87.000 devuelve Origen Huila 500 g y Origen Sierra
+500 g; cuando no existe pareja devuelve `null`.
+
+`productoEstrellaPorCiudad` agrupa frecuencias por ciudad y producto en mapas.
+En empate conserva el producto de primera aparición. `primerClienteUnico`
+cuenta compras y luego recorre las ventas en orden; con los datos base devuelve
+C04. Las tres funciones usan tiempo esperado O(n) respecto a la entrada y
+espacio O(n).

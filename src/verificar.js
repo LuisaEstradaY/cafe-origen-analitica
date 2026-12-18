@@ -1,5 +1,6 @@
 const ventas = require("./datos");
 const analitica = require("./analitica");
+const catalogo = require("./catalogo");
 
 const pares = [
     ["totalVendido", analitica.totalVendidoCiclo(ventas), analitica.totalVendidoMetodo(ventas)],
@@ -85,6 +86,29 @@ if (
     hayDiferencias = true;
 } else {
     console.log("totalCiudadCadena/totalCiudadUnaPasada: OK");
+}
+
+const combo87000 = analitica.comboRegalo(catalogo, 87000);
+if (
+    combo87000 === null ||
+    combo87000.map(({ nombre }) => nombre).sort().join("|") !==
+        ["Origen Huila 500 g", "Origen Sierra 500 g"].sort().join("|") ||
+    analitica.comboRegalo(catalogo, 50000) !== null
+) {
+    console.log("comboRegalo: DIFERENTE");
+    hayDiferencias = true;
+} else {
+    console.log("comboRegalo: OK");
+}
+
+if (
+    analitica.primerClienteUnico(ventas) !== "C04" ||
+    analitica.productoEstrellaPorCiudad(ventas).length !== 4
+) {
+    console.log("frecuencias comerciales: DIFERENTE");
+    hayDiferencias = true;
+} else {
+    console.log("frecuencias comerciales: OK");
 }
 
 if (hayDiferencias) process.exitCode = 1;
