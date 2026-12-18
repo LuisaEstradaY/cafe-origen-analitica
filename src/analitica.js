@@ -50,6 +50,82 @@ function ventasPorCiudadCiclo(ventas, ciudad) {
     return total;
 }
 
+function totalPorCiudad(ventas) {
+    const grupos = new Map();
+    for (const venta of ventas) {
+        const ciudad = venta.ciudad.trim();
+        const clave = normalizar(ciudad);
+        const grupo = grupos.get(clave);
+        if (grupo) {
+            grupo.total += valorVenta(venta);
+        } else {
+            grupos.set(clave, { ciudad, total: valorVenta(venta) });
+        }
+    }
+    return Object.fromEntries(
+        [...grupos.values()].map(({ ciudad, total }) => [ciudad, total])
+    );
+}
+
+function unidadesPorProducto(ventas) {
+    const unidades = new Map();
+    for (const venta of ventas) {
+        unidades.set(
+            venta.producto,
+            (unidades.get(venta.producto) ?? 0) + venta.cantidad
+        );
+    }
+    return Object.fromEntries(unidades);
+}
+
+function topProductosPorValor(ventas, k) {
+    const totales = new Map();
+    for (const venta of ventas) {
+        totales.set(
+            venta.producto,
+            (totales.get(venta.producto) ?? 0) + valorVenta(venta)
+        );
+    }
+    return [...totales.entries()]
+        .map(([producto, total]) => ({ producto, total }))
+        .sort((a, b) => b.total - a.total)
+        .slice(0, Number.isFinite(k) ? Math.max(0, Math.floor(k)) : 0);
+}
+
+const totalVendidoMetodo = (ventas) =>
+    ventas.reduce((total, venta) => total + valorVenta(venta), 0);
+
+const unidadesVendidasMetodo = (ventas) =>
+    ventas.reduce((total, venta) => total + venta.cantidad, 0);
+
+const ventaMayorMetodo = (ventas) =>
+    ventas.reduce(
+        (mayor, venta) =>
+            mayor === null || valorVenta(venta) > valorVenta(mayor)
+                ? venta
+                : mayor,
+        null
+    );
+
+const ticketPromedioMetodo = (ventas) => {
+    const ventasValidas = ventas.filter(
+        (venta) => venta.cantidad > 0 && venta.precio > 0
+    );
+    const total = ventasValidas.reduce(
+        (acumulado, venta) => acumulado + valorVenta(venta),
+        0
+    );
+    return ventasValidas.length === 0 ? 0 : total / ventasValidas.length;
+};
+
+const ventasPorCiudadMetodo = (ventas, ciudad) =>
+    ventas
+        .filter((venta) => normalizar(venta.ciudad) === normalizar(ciudad))
+        .reduce((total, venta) => total + valorVenta(venta), 0);
+
+const ventasDelDia = (ventas, fecha) =>
+    ventas.filter((venta) => venta.fecha === fecha);
+
 module.exports = {
     valorVenta,
     totalVendido: totalVendidoCiclo,
@@ -60,6 +136,15 @@ module.exports = {
     ventaMayorCiclo,
     ticketPromedio: ticketPromedioCiclo,
     ticketPromedioCiclo,
+    ticketPromedioMetodo,
     ventasPorCiudad: ventasPorCiudadCiclo,
-    ventasPorCiudadCiclo
+    ventasPorCiudadCiclo,
+    totalVendidoMetodo,
+    unidadesVendidasMetodo,
+    ventaMayorMetodo,
+    ventasPorCiudadMetodo,
+    ventasDelDia,
+    totalPorCiudad,
+    unidadesPorProducto,
+    topProductosPorValor
 };
