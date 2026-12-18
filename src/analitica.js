@@ -4,22 +4,21 @@ const normalizar = (texto) => texto.trim().toLowerCase();
 function totalVendidoCiclo(ventas) {
     let total = 0;
     for (const venta of ventas) {
-        total += valorVenta(venta);
+        total += valorVenta(venta); //suma el resultado de la funcion y lo guarda en la misma variable
     }
     return total;
 }
 
 function unidadesVendidasCiclo(ventas) {
-    let unidades = 0;
+    let total = 0;
     for (const venta of ventas) {
-        unidades += venta.cantidad;
+        total += venta.cantidad;
     }
-    return unidades;
+    return total;
 }
 
 function ventaMayorCiclo(ventas) {
     if (ventas.length === 0) return null;
-
     let mayor = ventas[0];
     for (const venta of ventas) {
         if (valorVenta(venta) > valorVenta(mayor)) mayor = venta;
@@ -29,21 +28,20 @@ function ventaMayorCiclo(ventas) {
 
 function ticketPromedioCiclo(ventas) {
     let total = 0;
-    let ventasValidas = 0;
+    let cantidadVentas = 0;
     for (const venta of ventas) {
         if (venta.cantidad > 0 && venta.precio > 0) {
             total += valorVenta(venta);
-            ventasValidas++;
+            cantidadVentas++;
         }
     }
-    return ventasValidas === 0 ? 0 : total / ventasValidas;
+    return cantidadVentas === 0 ? 0 : total / cantidadVentas;
 }
 
 function ventasPorCiudadCiclo(ventas, ciudad) {
     let total = 0;
-    const ciudadBuscada = normalizar(ciudad);
     for (const venta of ventas) {
-        if (normalizar(venta.ciudad) === ciudadBuscada) {
+        if (normalizar(venta.ciudad) === normalizar(ciudad)) {
             total += valorVenta(venta);
         }
     }
@@ -118,7 +116,7 @@ function topProductosPorValor(ventas, k) {
 }
 
 const totalVendidoMetodo = (ventas) =>
-    ventas.reduce((total, venta) => total + valorVenta(venta), 0);
+    ventas.reduce((acc, venta) => acc + valorVenta(venta), 0);
 
 const unidadesVendidasMetodo = (ventas) =>
     ventas.reduce((total, venta) => total + venta.cantidad, 0);
@@ -142,7 +140,6 @@ const ticketPromedioMetodo = (ventas) => {
     );
     return ventasValidas.length === 0 ? 0 : total / ventasValidas.length;
 };
-
 const ventasPorCiudadMetodo = (ventas, ciudad) =>
     ventas
         .filter((venta) => normalizar(venta.ciudad) === normalizar(ciudad))
@@ -184,7 +181,10 @@ function clientesRecurrentesSet(ventas) {
 function comprasPorCliente(ventas) {
     const compras = new Map();
     for (const venta of ventas) {
-        compras.set(venta.cliente, (compras.get(venta.cliente) ?? 0) + 1);
+        const cantidad = compras.has(venta.cliente)
+            ? compras.get(venta.cliente) + 1
+            : 1;
+        compras.set(venta.cliente, cantidad);
     }
     return compras;
 }
@@ -327,22 +327,22 @@ function parMasCercano(catalogo, presupuesto) {
     return mejorPar;
 }
 
+//Exportar funciones
 module.exports = {
-    valorVenta,
     totalVendido: totalVendidoCiclo,
     totalVendidoCiclo,
+    totalVendidoMetodo,
     unidadesVendidas: unidadesVendidasCiclo,
     unidadesVendidasCiclo,
+    unidadesVendidasMetodo,
     ventaMayor: ventaMayorCiclo,
     ventaMayorCiclo,
+    ventaMayorMetodo,
     ticketPromedio: ticketPromedioCiclo,
     ticketPromedioCiclo,
     ticketPromedioMetodo,
     ventasPorCiudad: ventasPorCiudadCiclo,
     ventasPorCiudadCiclo,
-    totalVendidoMetodo,
-    unidadesVendidasMetodo,
-    ventaMayorMetodo,
     ventasPorCiudadMetodo,
     ventasDelDia,
     totalCiudadCadena,
