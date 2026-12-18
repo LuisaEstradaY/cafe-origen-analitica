@@ -126,6 +126,21 @@ const ventasPorCiudadMetodo = (ventas, ciudad) =>
 const ventasDelDia = (ventas, fecha) =>
     ventas.filter((venta) => venta.fecha === fecha);
 
+function recurrentes(ventas) {
+    const vistos = [];
+    const clientesRecurrentes = [];
+
+    for (const venta of ventas) {
+        if (!vistos.includes(venta.cliente)) {
+            vistos.push(venta.cliente);
+        } else if (!clientesRecurrentes.includes(venta.cliente)) {
+            clientesRecurrentes.push(venta.cliente);
+        }
+    }
+
+    return clientesRecurrentes;
+}
+
 module.exports = {
     valorVenta,
     totalVendido: totalVendidoCiclo,
@@ -146,5 +161,6 @@ module.exports = {
     ventasDelDia,
     totalPorCiudad,
     unidadesPorProducto,
-    topProductosPorValor
+    topProductosPorValor,
+    recurrentes
 };

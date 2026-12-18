@@ -39,4 +39,12 @@ if (
     console.log("topProductosPorValor: OK");
 }
 
+const clientesRecurrentes = analitica.recurrentes(ventas);
+if (JSON.stringify(clientesRecurrentes) !== JSON.stringify(["C01", "C02", "C03"])) {
+    console.log("recurrentes: DIFERENTE");
+    hayDiferencias = true;
+} else {
+    console.log("recurrentes: OK");
+}
+
 if (hayDiferencias) process.exitCode = 1;
