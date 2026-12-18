@@ -140,6 +140,7 @@ const ticketPromedioMetodo = (ventas) => {
     );
     return ventasValidas.length === 0 ? 0 : total / ventasValidas.length;
 };
+
 const ventasPorCiudadMetodo = (ventas, ciudad) =>
     ventas
         .filter((venta) => normalizar(venta.ciudad) === normalizar(ciudad))
@@ -362,3 +363,4 @@ module.exports = {
     mejorSemana,
     parMasCercano
 };
+
