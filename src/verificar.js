@@ -122,7 +122,7 @@ const preciosPorProducto = new Map([
     ["Origen Nariño 250 g", 26000],
     ["Prensa francesa", 95000],
     ["Origen Sierra 500 g", 45000],
-    ["Molino manual", 12000]
+    ["Molino manual", 120000]
 ]);
 const ciudadesPermitidas = new Set(["Medellín", "Bogotá", "Cali", "Pereira"]);
 const estructuraValida = ventasGeneradas.every((venta, indice) =>

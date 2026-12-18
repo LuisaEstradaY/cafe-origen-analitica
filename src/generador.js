@@ -3,7 +3,7 @@ const productos = [
     { nombre: "Origen Nariño 250 g", precio: 26000 },
     { nombre: "Prensa francesa", precio: 95000 },
     { nombre: "Origen Sierra 500 g", precio: 45000 },
-    { nombre: "Molino manual", precio: 12000 }
+    { nombre: "Molino manual", precio: 120000 }
 ];
 
 const ciudades = ["Medellín", "Bogotá", "Cali", "Pereira"];
