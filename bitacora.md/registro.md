@@ -306,3 +306,13 @@ En empate conserva el producto de primera aparición. `primerClienteUnico`
 cuenta compras y luego recorre las ventas en orden; con los datos base devuelve
 C04. Las tres funciones usan tiempo esperado O(n) respecto a la entrada y
 espacio O(n).
+
+## MiniReto 11: mejor racha y presupuesto exacto
+
+`mejorSemanaBruta` vuelve a sumar cada ventana; `mejorSemana` reutiliza la suma
+anterior y actualiza al entrar/salir de un día, reduciendo el recorrido a O(n)
+con O(1) memoria. Ambas encuentran el máximo de la serie en el día 24, con
+3.670 miles de pesos para siete días. `parMasCercano` ordena una copia del
+catálogo y mueve dos punteros; el ordenamiento determina O(c log c) y el
+recorrido O(c). Nunca supera el presupuesto y devuelve `null` si no existe un
+par válido.

@@ -111,4 +111,38 @@ if (
     console.log("frecuencias comerciales: OK");
 }
 
+const ventasDiarias = [
+    320, 410, 280, 390, 510, 620, 700, 300, 290, 450,
+    480, 530, 610, 680, 350, 330, 420, 470, 560, 640,
+    710, 380, 360, 440, 500, 590, 650, 720, 400, 370
+];
+const semanaBruta = analitica.mejorSemanaBruta(ventasDiarias, 7);
+const semanaVentana = analitica.mejorSemana(ventasDiarias, 7);
+if (
+    JSON.stringify(semanaBruta) !== JSON.stringify(semanaVentana) ||
+    semanaVentana.total !== 3670 ||
+    semanaVentana.diaInicio !== 24
+) {
+    console.log("mejorSemana: DIFERENTE");
+    hayDiferencias = true;
+} else {
+    console.log("mejorSemana: OK");
+}
+
+const parPresupuesto = analitica.parMasCercano(catalogo, 100000);
+const sumaPar = parPresupuesto?.reduce((total, producto) => total + producto.precio, 0) ?? 0;
+if (
+    sumaPar > 100000 ||
+    analitica.parMasCercano(catalogo, 140000)?.reduce(
+        (total, producto) => total + producto.precio,
+        0
+    ) !== 140000 ||
+    analitica.parMasCercano(catalogo, 40000) !== null
+) {
+    console.log("parMasCercano: DIFERENTE");
+    hayDiferencias = true;
+} else {
+    console.log("parMasCercano: OK");
+}
+
 if (hayDiferencias) process.exitCode = 1;
